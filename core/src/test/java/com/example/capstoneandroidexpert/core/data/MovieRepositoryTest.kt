@@ -2,7 +2,7 @@ package com.example.capstoneandroidexpert.core.data
 
 import app.cash.turbine.test
 import com.example.capstoneandroidexpert.core.data.source.local.LocalDataSource
-import com.example.capstoneandroidexpert.core.data.source.local.entity.MovieEntity
+import com.example.capstoneandroidexpert.core.data.source.local.entity.FavoriteMovieEntity
 import com.example.capstoneandroidexpert.core.data.source.remote.RemoteDataSource
 import com.example.capstoneandroidexpert.core.domain.model.Movie
 import com.example.capstoneandroidexpert.core.utils.AppExecutors
@@ -23,15 +23,14 @@ class MovieRepositoryTest {
     private val appExecutors: AppExecutors = mockk()
     private lateinit var repository: MovieRepository
 
-    private val fakeEntity = MovieEntity(
+    private val fakeEntity = FavoriteMovieEntity(
         movieId = 1,
         title = "Test Movie",
         overview = "Overview",
         posterPath = "https://image.tmdb.org/t/p/w500/poster.jpg",
         backdropPath = "https://image.tmdb.org/t/p/original/backdrop.jpg",
         releaseDate = "2024-01-01",
-        voteAverage = 8.5,
-        isFavorite = true
+        voteAverage = 8.5
     )
 
     private val expectedDomain = Movie(
@@ -84,6 +83,27 @@ class MovieRepositoryTest {
         repository.setFavoriteMovie(expectedDomain, true)
 
         verify { appExecutors.diskIO() }
-        verify { localDataSource.setFavoriteMovie(any(), true) }
+        verify { localDataSource.setFavoriteMovie(fakeEntity, true) }
+    }
+
+    @Test
+    fun `setFavoriteMovie with false removes the movie from favorites`() {
+        val directExecutor = Executor { it.run() }
+        every { appExecutors.diskIO() } returns directExecutor
+        every { localDataSource.setFavoriteMovie(any(), any()) } returns Unit
+
+        repository.setFavoriteMovie(expectedDomain, false)
+
+        verify { localDataSource.setFavoriteMovie(fakeEntity, false) }
+    }
+
+    @Test
+    fun `isFavorite delegates to local data source`() = runTest {
+        every { localDataSource.isFavorite(1) } returns flowOf(true)
+
+        repository.isFavorite(1).test {
+            assertEquals(true, awaitItem())
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 }

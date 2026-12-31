@@ -1,5 +1,6 @@
 package com.example.capstoneandroidexpert.core.utils
 
+import com.example.capstoneandroidexpert.core.data.source.local.entity.FavoriteMovieEntity
 import com.example.capstoneandroidexpert.core.data.source.local.entity.MovieEntity
 import com.example.capstoneandroidexpert.core.data.source.remote.response.MovieResponse
 import com.example.capstoneandroidexpert.core.domain.model.Movie
@@ -25,8 +26,17 @@ class DataMapperTest {
         posterPath = "https://image.tmdb.org/t/p/w500/poster.jpg",
         backdropPath = "https://image.tmdb.org/t/p/original/backdrop.jpg",
         releaseDate = "2024-01-01",
-        voteAverage = 8.5,
-        isFavorite = false
+        voteAverage = 8.5
+    )
+
+    private val fakeFavoriteEntity = FavoriteMovieEntity(
+        movieId = 1,
+        title = "Test Movie",
+        overview = "Overview",
+        posterPath = "https://image.tmdb.org/t/p/w500/poster.jpg",
+        backdropPath = "https://image.tmdb.org/t/p/original/backdrop.jpg",
+        releaseDate = "2024-01-01",
+        voteAverage = 8.5
     )
 
     private val fakeDomain = Movie(
@@ -49,7 +59,6 @@ class DataMapperTest {
         assertEquals(fakeResponse.title, result[0].title)
         assertEquals("https://image.tmdb.org/t/p/w500/poster.jpg", result[0].posterPath)
         assertEquals("https://image.tmdb.org/t/p/original/backdrop.jpg", result[0].backdropPath)
-        assertEquals(false, result[0].isFavorite)
     }
 
     @Test
@@ -94,7 +103,7 @@ class DataMapperTest {
         assertEquals(1, result.size)
         assertEquals(fakeEntity.movieId, result[0].movieId)
         assertEquals(fakeEntity.title, result[0].title)
-        assertEquals(fakeEntity.isFavorite, result[0].isFavorite)
+        assertEquals(false, result[0].isFavorite)
         assertEquals(fakeEntity.posterPath, result[0].posterPath)
         assertEquals(fakeEntity.backdropPath, result[0].backdropPath)
         assertEquals(fakeEntity.releaseDate, result[0].releaseDate)
@@ -102,15 +111,23 @@ class DataMapperTest {
     }
 
     @Test
-    fun `mapDomainToEntity maps all fields correctly`() {
-        val result = DataMapper.mapDomainToEntity(fakeDomain)
+    fun `mapFavoriteEntitiesToDomain marks every item as favorite`() {
+        val result = DataMapper.mapFavoriteEntitiesToDomain(listOf(fakeFavoriteEntity))
 
-        assertEquals(fakeDomain.movieId, result.movieId)
-        assertEquals(fakeDomain.title, result.title)
-        assertEquals(fakeDomain.isFavorite, result.isFavorite)
-        assertEquals(fakeDomain.posterPath, result.posterPath)
-        assertEquals(fakeDomain.backdropPath, result.backdropPath)
-        assertEquals(fakeDomain.releaseDate, result.releaseDate)
-        assertEquals(fakeDomain.voteAverage, result.voteAverage, 0.001)
+        assertEquals(1, result.size)
+        assertEquals(fakeFavoriteEntity.movieId, result[0].movieId)
+        assertEquals(fakeFavoriteEntity.title, result[0].title)
+        assertEquals(true, result[0].isFavorite)
+        assertEquals(fakeFavoriteEntity.posterPath, result[0].posterPath)
+        assertEquals(fakeFavoriteEntity.backdropPath, result[0].backdropPath)
+        assertEquals(fakeFavoriteEntity.releaseDate, result[0].releaseDate)
+        assertEquals(fakeFavoriteEntity.voteAverage, result[0].voteAverage, 0.001)
+    }
+
+    @Test
+    fun `mapDomainToFavoriteEntity maps all fields correctly`() {
+        val result = DataMapper.mapDomainToFavoriteEntity(fakeDomain)
+
+        assertEquals(fakeFavoriteEntity, result)
     }
 }

@@ -63,6 +63,8 @@ class HomeFragment : Fragment() {
                     }
                     is Resource.Error -> {
                         binding.layoutLoading.visibility = View.GONE
+                        binding.recyclerViewMovies.visibility = View.GONE
+                        binding.layoutEmpty.visibility = View.GONE
                         binding.layoutError.visibility = View.VISIBLE
                         binding.tvErrorMessage.text = movies.message ?: getString(R.string.error_message_generic)
                     }
@@ -97,6 +99,10 @@ class HomeFragment : Fragment() {
             } else {
                 false
             }
+        }
+
+        binding.btnRetry.setOnClickListener {
+            homeViewModel.retry()
         }
 
         binding.ivClearSearch.setOnClickListener {

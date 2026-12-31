@@ -2,11 +2,9 @@
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
-# Koin ViewModels
--keep class com.example.capstoneandroidexpert.di.** { *; }
-
-# Core module — keep all public API classes used by app module
--keep class com.example.capstoneandroidexpert.core.** { *; }
+# Aturan untuk modul core (model, entity, Retrofit, Room, Koin, SQLCipher) dibawa oleh
+# core/consumer-rules.pro, jadi tidak ada aturan -keep untuk seluruh paket core di sini.
+# Dengan begitu class yang tidak butuh refleksi tetap bisa di-obfuscate.
 
 # Navigation safe args
 -keep class * extends androidx.navigation.NavArgs { *; }

@@ -78,6 +78,18 @@ class MovieInteractorTest {
     }
 
     @Test
+    fun `isFavorite delegates to repository`() = runTest {
+        every { repository.isFavorite(1) } returns flowOf(true)
+
+        interactor.isFavorite(1).test {
+            assertEquals(true, awaitItem())
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        verify { repository.isFavorite(1) }
+    }
+
+    @Test
     fun `setFavoriteMovie delegates to repository`() {
         every { repository.setFavoriteMovie(fakeMovie, true) } returns Unit
 

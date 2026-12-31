@@ -12,8 +12,11 @@
 -keep class com.example.capstoneandroidexpert.core.domain.model.** { *; }
 -keepattributes SerializedName
 
-# Room
--keep class * extends androidx.room.RoomDatabase
+# Room: kelas database hasil generate (MovieDatabase_Impl) dibuat lewat refleksi dengan
+# konstruktor tanpa argumen, jadi konstruktornya harus dipertahankan
+-keep class * extends androidx.room.RoomDatabase {
+    <init>();
+}
 -keep @androidx.room.Entity class *
 -dontwarn androidx.room.paging.**
 
@@ -25,3 +28,11 @@
 -dontwarn okhttp3.**
 -dontwarn okio.**
 -keep class okhttp3.** { *; }
+
+# SQLCipher (net.zetetic:sqlcipher-android): library memanggil class Java lewat JNI
+-keep,includedescriptorclasses class net.zetetic.database.** { *; }
+-keep,includedescriptorclasses interface net.zetetic.database.** { *; }
+-keepclasseswithmembernames class net.zetetic.database.** {
+    native <methods>;
+}
+-dontwarn net.zetetic.database.**

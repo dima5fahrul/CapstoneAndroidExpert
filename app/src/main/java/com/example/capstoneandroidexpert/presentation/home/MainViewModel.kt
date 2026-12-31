@@ -6,6 +6,7 @@ import com.example.capstoneandroidexpert.core.domain.usecase.MovieUseCase
 import com.example.capstoneandroidexpert.core.utils.SettingPreferences
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 
 class MainViewModel(private val movieUseCase: MovieUseCase, private val pref: SettingPreferences) : ViewModel() {
@@ -14,9 +15,10 @@ class MainViewModel(private val movieUseCase: MovieUseCase, private val pref: Se
 
     private val currentCategory = MutableStateFlow("All")
     private val searchQuery = MutableStateFlow("")
+    private val retryTrigger = MutableStateFlow(0)
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val movies = currentCategory.flatMapLatest { category ->
+    val movies = combine(currentCategory, retryTrigger) { category, _ -> category }.flatMapLatest { category ->
         when (category) {
             "Now Playing" -> movieUseCase.getNowPlayingMovies()
             "Popular" -> movieUseCase.getPopularMovies()
@@ -28,6 +30,11 @@ class MainViewModel(private val movieUseCase: MovieUseCase, private val pref: Se
             else -> movieUseCase.getAllMovie()
         }
     }.asLiveData()
+
+    /** Memuat ulang kategori yang sedang aktif, dipakai tombol Try Again saat jaringan gagal. */
+    fun retry() {
+        retryTrigger.value += 1
+    }
 
     fun setCategory(category: String) {
         currentCategory.value = category

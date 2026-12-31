@@ -7,7 +7,7 @@
         <item name="colorAccent">@color/colorAccent</item>
 
         <!-- Theme backgrounds and surfaces (Light) -->
-        <item name="android:windowBackground">@color/backgroundColorLight</item>
+        <item name="android:windowBackground">@color/background_color_dark</item>
         <item name="colorSurface">@color/surfaceColorLight</item>
         <item name="colorOnBackground">@color/onBackgroundLight</item>
         <item name="colorOnSurface">@color/onSurfaceLight</item>

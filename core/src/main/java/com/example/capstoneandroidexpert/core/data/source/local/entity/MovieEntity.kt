@@ -26,8 +26,5 @@ data class MovieEntity(
     var releaseDate: String,
 
     @ColumnInfo(name = "voteAverage")
-    var voteAverage: Double,
-
-    @ColumnInfo(name = "isFavorite")
-    var isFavorite: Boolean = false
+    var voteAverage: Double
 )

@@ -11,5 +11,6 @@ class MovieInteractor(private val movieRepository: IMovieRepository) : MovieUseC
     override fun getUpcomingMovies() = movieRepository.getUpcomingMovies()
     override fun searchMovies(query: String) = movieRepository.searchMovies(query)
     override fun getFavoriteMovie() = movieRepository.getFavoriteMovie()
+    override fun isFavorite(movieId: Int) = movieRepository.isFavorite(movieId)
     override fun setFavoriteMovie(movie: Movie, state: Boolean) = movieRepository.setFavoriteMovie(movie, state)
 }

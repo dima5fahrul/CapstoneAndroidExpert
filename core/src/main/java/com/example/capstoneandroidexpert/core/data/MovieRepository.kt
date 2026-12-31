@@ -86,12 +86,14 @@ class MovieRepository(
 
     override fun getFavoriteMovie(): Flow<List<Movie>> {
         return localDataSource.getFavoriteMovie().map {
-            DataMapper.mapEntitiesToDomain(it)
+            DataMapper.mapFavoriteEntitiesToDomain(it)
         }
     }
 
+    override fun isFavorite(movieId: Int): Flow<Boolean> = localDataSource.isFavorite(movieId)
+
     override fun setFavoriteMovie(movie: Movie, state: Boolean) {
-        val movieEntity = DataMapper.mapDomainToEntity(movie)
-        appExecutors.diskIO().execute { localDataSource.setFavoriteMovie(movieEntity, state) }
+        val favoriteEntity = DataMapper.mapDomainToFavoriteEntity(movie)
+        appExecutors.diskIO().execute { localDataSource.setFavoriteMovie(favoriteEntity, state) }
     }
 }
