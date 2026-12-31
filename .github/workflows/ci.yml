@@ -139,13 +139,22 @@ jobs:
 
       # dependencyCheckAggregate memindai dependency semua modul (app, core, favorite, setting).
       # dependencyCheckAnalyze hanya memindai root project yang tidak punya dependency.
-      # Langkah ini sengaja tidak menggagalkan pipeline: pemindaian NVD bergantung pada
-      # layanan eksternal (rate limit tanpa API key), sedangkan build/test sudah menjadi gerbang utama.
+      # Kegagalan pemindaian menggagalkan job ini (tidak disembunyikan). Secret NVD_API_KEY
+      # (kunci gratis dari https://nvd.nist.gov/developers/request-an-api-key) dibutuhkan agar
+      # data NVD bisa diunduh tanpa terkena rate limit. Jika secret belum diisi, langkah dilewati
+      # dengan peringatan yang terlihat di ringkasan run, bukan dianggap lulus diam-diam.
       - name: Run OWASP dependency check (semua modul)
-        run: ./gradlew dependencyCheckAggregate --info
-        continue-on-error: true
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          if [ -z "$NVD_API_KEY" ]; then
+            echo "::warning title=OWASP dependency-check dilewati::Secret NVD_API_KEY belum diisi di repository secrets."
+            exit 0
+          fi
+          ./gradlew dependencyCheckAggregate --info
 
       - name: Upload OWASP report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: owasp-report
