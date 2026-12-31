@@ -10,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/surface_color_dark"
+        android:fitsSystemWindows="true"
         app:elevation="0dp"
         app:liftOnScroll="true">
 
@@ -55,17 +56,18 @@
                             android:maxLines="1"
                             android:importantForAutofill="no" />
 
-                        <ImageView
+                        <ImageButton
                             android:id="@+id/ivClearSearch"
                             android:layout_width="40dp"
                             android:layout_height="40dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:padding="8dp"
+                            android:scaleType="fitCenter"
                             android:src="@drawable/ic_close"
                             app:tint="#9E9E9E"
                             android:background="?attr/selectableItemBackgroundBorderless"
-                            android:contentDescription="Clear search"
+                            android:contentDescription="@string/cd_clear_search"
                             android:visibility="gone" />
 
                     </RelativeLayout>

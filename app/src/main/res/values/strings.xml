@@ -12,6 +12,7 @@
     <string name="action_retry">Try Again</string>
     <string name="empty_title">No Movies Found</string>
     <string name="empty_message_search">Try different keywords or browse a category.</string>
+    <string name="cd_clear_search">Clear search</string>
     <string name="cd_error_icon">Error icon</string>
     <string name="cd_empty_icon">Empty state icon</string>
 
@@ -19,4 +20,9 @@
     <string name="rating_format">%1$s/10</string>
     <string name="synopsis">Synopsis</string>
     <string name="add_to_favorite">Add to Favorite</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_favorite">Favorite</string>
+    <string name="nav_setting">Setting</string>
 </resources>

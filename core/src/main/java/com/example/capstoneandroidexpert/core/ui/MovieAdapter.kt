@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.capstoneandroidexpert.core.R
 import com.example.capstoneandroidexpert.core.databinding.ItemMovieBinding
 import com.example.capstoneandroidexpert.core.domain.model.Movie
 
@@ -44,7 +45,7 @@ class MovieAdapter : ListAdapter<Movie, MovieAdapter.ListViewHolder>(DIFF_CALLBA
                     .into(ivPoster)
                 tvTitle.text = data.title
                 tvReleaseDate.text = data.releaseDate
-                tvRating.text = data.voteAverage.toString()
+                tvRating.text = itemView.context.getString(R.string.movie_rating, data.voteAverage)
                 tvOverview.text = data.overview
             }
         }

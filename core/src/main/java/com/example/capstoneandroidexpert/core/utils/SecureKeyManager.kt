@@ -64,8 +64,11 @@ object SecureKeyManager {
 
         val passphrase = ByteArray(PASSPHRASE_BYTES).also { SecureRandom().nextBytes(it) }
         val wrapped = Base64.encodeToString(wrap(passphrase), Base64.NO_WRAP)
-        // commit() agar tersimpan sebelum database dibuat dengan passphrase ini
-        check(prefs.edit().putString(PREF_WRAPPED_PASSPHRASE, wrapped).commit()) {
+        // commit() agar tersimpan sebelum database dibuat dengan passphrase ini. Hasilnya diperiksa,
+        // sedangkan SharedPreferences.edit {} dari KTX membuang hasil tersebut.
+        @Suppress("UseKtx")
+        val saved = prefs.edit().putString(PREF_WRAPPED_PASSPHRASE, wrapped).commit()
+        check(saved) {
             "Gagal menyimpan passphrase database"
         }
         return passphrase

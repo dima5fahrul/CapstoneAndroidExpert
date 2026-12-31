@@ -4,7 +4,7 @@ import com.example.capstoneandroidexpert.DetailViewModel
 import com.example.capstoneandroidexpert.core.domain.usecase.MovieInteractor
 import com.example.capstoneandroidexpert.core.domain.usecase.MovieUseCase
 import com.example.capstoneandroidexpert.presentation.home.MainViewModel
-import org.koin.androidx.viewmodel.dsl.viewModel
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val useCaseModule = module {
