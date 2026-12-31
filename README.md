@@ -49,4 +49,4 @@ Menjalankan tes unit: `./gradlew testDebugUnitTest`. Build rilis (R8 aktif): `./
 - **Unit test**: `DataMapperTest`, `MovieRepositoryTest`, `MovieInteractorTest` (modul `core`) dan
   `DetailViewModelTest` (modul `app`).
 - **CI** (GitHub Actions, `.github/workflows/ci.yml`): ktlint, unit test + JaCoCo, `assembleRelease`, dan
-  pemindaian dependency OWASP (`dependencyCheckAggregate`). Secret `TMDB_API_TOKEN` diisi di repository secrets.
+  pemindaian dependency OWASP (`dependencyCheckAggregate`). Secret `TMDB_API_TOKEN` dan `NVD_API_KEY` diisi di repository secrets. Pemindaian OWASP tidak lagi memakai `continue-on-error`: kegagalannya menggagalkan job, dan tanpa `NVD_API_KEY` langkahnya dilewati dengan peringatan.

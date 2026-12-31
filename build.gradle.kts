@@ -13,3 +13,9 @@ plugins {
 subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
 }
+
+dependencyCheck {
+    // Kunci API NVD dibaca dari environment (secret CI) agar tidak pernah ditulis di repositori.
+    // Tanpa kunci, pembaruan data NVD sangat lambat dan sering ditolak karena rate limit.
+    nvd.apiKey = providers.environmentVariable("NVD_API_KEY").orNull
+}

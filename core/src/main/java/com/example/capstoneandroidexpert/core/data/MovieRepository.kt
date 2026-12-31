@@ -3,14 +3,16 @@ package com.example.capstoneandroidexpert.core.data
 import com.example.capstoneandroidexpert.core.data.source.local.LocalDataSource
 import com.example.capstoneandroidexpert.core.data.source.remote.RemoteDataSource
 import com.example.capstoneandroidexpert.core.data.source.remote.network.ApiResponse
-import com.example.capstoneandroidexpert.core.data.source.remote.response.MovieResponse
 import com.example.capstoneandroidexpert.core.domain.model.Movie
 import com.example.capstoneandroidexpert.core.domain.repository.IMovieRepository
 import com.example.capstoneandroidexpert.core.utils.AppExecutors
 import com.example.capstoneandroidexpert.core.utils.DataMapper
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 class MovieRepository(
@@ -19,25 +21,37 @@ class MovieRepository(
     private val appExecutors: AppExecutors
 ) : IMovieRepository {
 
-    override fun getAllMovie(): Flow<Resource<List<Movie>>> =
-        object : NetworkBoundResource<List<Movie>, List<MovieResponse>>() {
-            override fun loadFromDB(): Flow<List<Movie>> {
-                return localDataSource.getAllMovie().map {
-                    DataMapper.mapEntitiesToDomain(it)
-                }
+    override fun getAllMovie(): Flow<Resource<List<Movie>>> = flow {
+        emit(Resource.Loading())
+        val cached = cachedMovies().first()
+        if (cached.isEmpty()) {
+            emit(Resource.Loading(cached))
+            val failure = refreshCache()
+            if (failure != null) {
+                emit(Resource.Error(failure, cached))
+                return@flow
             }
+        }
+        // Database menjadi satu-satunya sumber data yang diamati UI
+        emitAll(cachedMovies().map { Resource.Success(it) })
+    }.flowOn(Dispatchers.IO)
 
-            override fun shouldFetch(data: List<Movie>?): Boolean =
-                data.isNullOrEmpty()
+    private fun cachedMovies(): Flow<List<Movie>> =
+        localDataSource.getAllMovie().map { DataMapper.mapEntitiesToDomain(it) }
 
-            override suspend fun createCall(): Flow<ApiResponse<List<MovieResponse>>> =
-                remoteDataSource.getAllMovie()
-
-            override suspend fun saveCallResult(data: List<MovieResponse>) {
-                val movieList = DataMapper.mapResponsesToEntities(data)
-                localDataSource.insertMovie(movieList)
+    /**
+     * Mengisi cache dari API. Mengembalikan pesan error jika gagal, atau null jika berhasil
+     * (respons kosong dianggap berhasil dan tidak mengubah cache).
+     */
+    private suspend fun refreshCache(): String? =
+        when (val response = remoteDataSource.getAllMovie().first()) {
+            is ApiResponse.Success -> {
+                localDataSource.insertMovie(DataMapper.mapResponsesToEntities(response.data))
+                null
             }
-        }.asFlow()
+            is ApiResponse.Empty -> null
+            is ApiResponse.Error -> response.errorMessage
+        }
 
     override fun getNowPlayingMovies(): Flow<Resource<List<Movie>>> = flow {
         emit(Resource.Loading())

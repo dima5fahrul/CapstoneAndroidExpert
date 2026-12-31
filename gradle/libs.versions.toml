@@ -28,7 +28,7 @@ sqliteKtx = "2.4.0"
 rootbeer = "0.1.2"
 leakcanary = "2.14"
 ktlint = "12.1.1"
-owasp = "10.0.3"
+owasp = "12.2.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
