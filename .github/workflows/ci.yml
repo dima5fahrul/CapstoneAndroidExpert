@@ -137,8 +137,12 @@ jobs:
       - name: Create local.properties
         run: echo "tmdb.api.token=${{ secrets.TMDB_API_TOKEN }}" > local.properties
 
-      - name: Run OWASP dependency check
-        run: ./gradlew dependencyCheckAnalyze --info
+      # dependencyCheckAggregate memindai dependency semua modul (app, core, favorite, setting).
+      # dependencyCheckAnalyze hanya memindai root project yang tidak punya dependency.
+      # Langkah ini sengaja tidak menggagalkan pipeline: pemindaian NVD bergantung pada
+      # layanan eksternal (rate limit tanpa API key), sedangkan build/test sudah menjadi gerbang utama.
+      - name: Run OWASP dependency check (semua modul)
+        run: ./gradlew dependencyCheckAggregate --info
         continue-on-error: true
 
       - name: Upload OWASP report
