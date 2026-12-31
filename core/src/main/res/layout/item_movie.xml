@@ -57,33 +57,21 @@
             app:layout_constraintTop_toBottomOf="@id/tvTitle"
             tools:text="Nov 7, 2014" />
 
-        <LinearLayout
-            android:id="@+id/layoutRating"
+        <TextView
+            android:id="@+id/tvRating"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:drawablePadding="4dp"
+            android:drawableStart="@drawable/ic_star"
+            android:drawableTint="@color/colorStarGold"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:textColor="@color/colorStarGold"
+            android:textSize="@dimen/text_body_small"
             app:layout_constraintStart_toStartOf="@id/tvTitle"
-            app:layout_constraintTop_toBottomOf="@id/tvReleaseDate">
-
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:src="@android:drawable/btn_star_big_on"
-                android:contentDescription="@string/app_name"
-                app:tint="@color/colorStarGold" />
-
-            <TextView
-                android:id="@+id/tvRating"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="@color/colorStarGold"
-                android:textSize="@dimen/text_body_small"
-                tools:text="8.7" />
-        </LinearLayout>
+            app:layout_constraintTop_toBottomOf="@id/tvReleaseDate"
+            tools:text="8.7" />
 
         <TextView
             android:id="@+id/tvOverview"
@@ -98,7 +86,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/tvTitle"
             app:layout_constraintStart_toStartOf="@id/tvTitle"
-            app:layout_constraintTop_toBottomOf="@id/layoutRating"
+            app:layout_constraintTop_toBottomOf="@id/tvRating"
             tools:text="A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival." />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

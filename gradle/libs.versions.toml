@@ -23,9 +23,9 @@ mockk = "1.13.10"
 turbine = "1.1.0"
 coroutinesTest = "1.11.0"
 archCoreTesting = "2.2.0"
-sqlcipher = "4.5.4"
+sqlcipher = "4.22.0"
 sqliteKtx = "2.4.0"
-rootbeer = "0.1.0"
+rootbeer = "0.1.2"
 leakcanary = "2.14"
 ktlint = "12.1.1"
 owasp = "10.0.3"
@@ -69,7 +69,7 @@ mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 androidx-arch-core-testing = { group = "androidx.arch.core", name = "core-testing", version.ref = "archCoreTesting" }
-sqlcipher = { group = "net.zetetic", name = "android-database-sqlcipher", version.ref = "sqlcipher" }
+sqlcipher = { group = "net.zetetic", name = "sqlcipher-android", version.ref = "sqlcipher" }
 sqlite-ktx = { group = "androidx.sqlite", name = "sqlite-ktx", version.ref = "sqliteKtx" }
 rootbeer = { group = "com.scottyab", name = "rootbeer-lib", version.ref = "rootbeer" }
 leakcanary = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakcanary" }

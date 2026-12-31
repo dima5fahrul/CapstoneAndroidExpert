@@ -3,8 +3,10 @@
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">api.themoviedb.org</domain>
         <pin-set>
-            <pin digest="SHA-256">QfyoR20v8hyYX7L+ikLzM/euPGSDl67gFFcor/sROMs=</pin>
+            <!-- Amazon RSA 2048 M04 (sertifikat perantara) -->
             <pin digest="SHA-256">G9LNNAql897egYsabashkzUCTEJkWBzgoEtk8X/678c=</pin>
+            <!-- Amazon Root CA 1 (pin cadangan) -->
+            <pin digest="SHA-256">++MBgDH5WGvL9Bcn5Be30cRcL0f5O+NyoXuWtQdX1aI=</pin>
         </pin-set>
     </domain-config>
 </network-security-config>

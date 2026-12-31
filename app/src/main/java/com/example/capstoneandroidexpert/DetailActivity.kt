@@ -3,6 +3,7 @@ package com.example.capstoneandroidexpert
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import com.bumptech.glide.Glide
 import com.example.capstoneandroidexpert.core.domain.model.Movie
 import com.example.capstoneandroidexpert.databinding.ActivityDetailBinding
@@ -12,6 +13,7 @@ class DetailActivity : AppCompatActivity() {
 
     private val detailViewModel: DetailViewModel by viewModel()
     private lateinit var binding: ActivityDetailBinding
+    private var isFavorite = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,42 +28,46 @@ class DetailActivity : AppCompatActivity() {
             onBackPressedDispatcher.onBackPressed()
         }
 
-        val detailMovie = intent.getSerializableExtra(MainActivity.EXTRA_DATA) as? Movie
+        val detailMovie = IntentCompat.getSerializableExtra(intent, MainActivity.EXTRA_DATA, Movie::class.java)
+        if (detailMovie == null) {
+            finish()
+            return
+        }
         showDetailMovie(detailMovie)
     }
 
-    private fun showDetailMovie(detailMovie: Movie?) {
-        detailMovie?.let {
-            supportActionBar?.title = it.title
-            binding.tvDetailTitle.text = it.title
-            binding.tvDetailReleaseDate.text = it.releaseDate
-            binding.tvDetailRating.text = getString(R.string.rating_format, it.voteAverage.toString())
-            binding.ratingBar.rating = (it.voteAverage / 2).toFloat()
-            binding.tvDetailOverview.text = it.overview
+    private fun showDetailMovie(detailMovie: Movie) {
+        supportActionBar?.title = detailMovie.title
+        binding.tvDetailTitle.text = detailMovie.title
+        binding.tvDetailReleaseDate.text = detailMovie.releaseDate
+        binding.tvDetailRating.text = getString(R.string.rating_format, detailMovie.voteAverage.toString())
+        binding.ratingBar.rating = (detailMovie.voteAverage / 2).toFloat()
+        binding.tvDetailOverview.text = detailMovie.overview
 
-            Glide.with(this)
-                .load(it.posterPath)
-                .into(binding.ivDetailPoster)
+        Glide.with(this)
+            .load(detailMovie.posterPath)
+            .into(binding.ivDetailPoster)
 
-            Glide.with(this)
-                .load(it.backdropPath)
-                .into(binding.ivBackdrop)
+        Glide.with(this)
+            .load(detailMovie.backdropPath)
+            .into(binding.ivBackdrop)
 
-            var statusFavorite = it.isFavorite
-            setStatusFavorite(statusFavorite)
-            binding.fabFavorite.setOnClickListener {
-                statusFavorite = !statusFavorite
-                detailViewModel.setFavoriteMovie(detailMovie, statusFavorite)
-                setStatusFavorite(statusFavorite)
-            }
+        // Status favorit diamati dari database lewat ViewModel, bukan dibaca dari Intent
+        detailViewModel.isFavorite(detailMovie.movieId).observe(this) { favorite ->
+            isFavorite = favorite
+            setStatusFavorite(favorite)
+        }
+        binding.fabFavorite.setOnClickListener {
+            detailViewModel.setFavoriteMovie(detailMovie, !isFavorite)
         }
     }
 
     private fun setStatusFavorite(statusFavorite: Boolean) {
-        if (statusFavorite) {
-            binding.fabFavorite.setImageDrawable(ContextCompat.getDrawable(this, com.example.capstoneandroidexpert.core.R.drawable.ic_favorite))
+        val icon = if (statusFavorite) {
+            com.example.capstoneandroidexpert.core.R.drawable.ic_favorite
         } else {
-            binding.fabFavorite.setImageDrawable(ContextCompat.getDrawable(this, com.example.capstoneandroidexpert.core.R.drawable.ic_favorite_border))
+            com.example.capstoneandroidexpert.core.R.drawable.ic_favorite_border
         }
+        binding.fabFavorite.setImageDrawable(ContextCompat.getDrawable(this, icon))
     }
 }

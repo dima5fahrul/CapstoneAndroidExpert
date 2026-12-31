@@ -12,5 +12,6 @@ interface IMovieRepository {
     fun getUpcomingMovies(): Flow<Resource<List<Movie>>>
     fun searchMovies(query: String): Flow<Resource<List<Movie>>>
     fun getFavoriteMovie(): Flow<List<Movie>>
+    fun isFavorite(movieId: Int): Flow<Boolean>
     fun setFavoriteMovie(movie: Movie, state: Boolean)
 }
