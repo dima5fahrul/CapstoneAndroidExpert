@@ -40,7 +40,7 @@ class DetailActivity : AppCompatActivity() {
         supportActionBar?.title = detailMovie.title
         binding.tvDetailTitle.text = detailMovie.title
         binding.tvDetailReleaseDate.text = detailMovie.releaseDate
-        binding.tvDetailRating.text = getString(R.string.rating_format, detailMovie.voteAverage.toString())
+        binding.tvDetailRating.text = getString(R.string.rating_format, detailMovie.voteAverage)
         binding.ratingBar.rating = (detailMovie.voteAverage / 2).toFloat()
         binding.tvDetailOverview.text = detailMovie.overview
 
@@ -69,5 +69,8 @@ class DetailActivity : AppCompatActivity() {
             com.example.capstoneandroidexpert.core.R.drawable.ic_favorite_border
         }
         binding.fabFavorite.setImageDrawable(ContextCompat.getDrawable(this, icon))
+        binding.fabFavorite.contentDescription = getString(
+            if (statusFavorite) R.string.remove_from_favorite else R.string.add_to_favorite
+        )
     }
 }

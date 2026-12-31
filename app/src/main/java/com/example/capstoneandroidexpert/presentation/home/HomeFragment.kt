@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import androidx.core.view.children
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -15,6 +16,7 @@ import com.example.capstoneandroidexpert.R
 import com.example.capstoneandroidexpert.core.data.Resource
 import com.example.capstoneandroidexpert.core.ui.MovieAdapter
 import com.example.capstoneandroidexpert.databinding.FragmentHomeBinding
+import com.google.android.material.chip.Chip
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class HomeFragment : Fragment() {
@@ -72,17 +74,20 @@ class HomeFragment : Fragment() {
             }
         }
 
-        binding.chipGroupCategories.setOnCheckedStateChangeListener { _, checkedIds ->
-            if (checkedIds.isNotEmpty()) {
-                val chip = view.findViewById<com.google.android.material.chip.Chip>(checkedIds[0])
-                homeViewModel.setCategory(chip.text.toString())
-            }
+        // Pakai klik, bukan listener status centang: framework ikut mencentang ulang chip saat
+        // memulihkan state dan itu bisa menimpa kategori Search yang sudah dipulihkan ViewModel.
+        binding.chipGroupCategories.children.filterIsInstance<Chip>().forEach { chip ->
+            chip.setOnClickListener { homeViewModel.setCategory(chip.text.toString()) }
         }
 
         binding.etSearch.doOnTextChanged { text, _, _, _ ->
             if (text.isNullOrEmpty()) {
-                homeViewModel.clearSearch()
-                binding.chipAll.isChecked = true
+                // Framework ikut mengisi ulang teks kosong saat memulihkan state, jadi kategori
+                // hanya dikembalikan ke All kalau memang sedang mencari.
+                if (homeViewModel.isSearching) {
+                    homeViewModel.clearSearch()
+                    binding.chipAll.isChecked = true
+                }
                 binding.ivClearSearch.visibility = View.GONE
             } else {
                 binding.ivClearSearch.visibility = View.VISIBLE
