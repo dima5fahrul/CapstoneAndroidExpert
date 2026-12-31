@@ -15,3 +15,7 @@ build/
 .cxx
 local.properties
 .claude-flow/
+.kotlin/
+.claude/
+.idea/
+docs/
