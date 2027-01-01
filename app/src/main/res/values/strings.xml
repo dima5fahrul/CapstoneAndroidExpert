@@ -17,9 +17,10 @@
     <string name="cd_empty_icon">Empty state icon</string>
 
     <!-- Detail Page Strings -->
-    <string name="rating_format">%1$s/10</string>
+    <string name="rating_format">%1$.1f/10</string>
     <string name="synopsis">Synopsis</string>
     <string name="add_to_favorite">Add to Favorite</string>
+    <string name="remove_from_favorite">Remove from Favorite</string>
 
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
