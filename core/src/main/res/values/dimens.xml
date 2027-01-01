@@ -2,7 +2,6 @@
 <resources>
     <dimen name="padding_small">8dp</dimen>
     <dimen name="padding_default">16dp</dimen>
-    <dimen name="padding_medium">20dp</dimen>
     <dimen name="padding_large">24dp</dimen>
     <dimen name="margin_small">8dp</dimen>
     <dimen name="margin_default">16dp</dimen>
@@ -13,7 +12,6 @@
     <dimen name="text_body_medium">14sp</dimen>
     <dimen name="card_corner_radius">12dp</dimen>
     <dimen name="card_elevation">4dp</dimen>
-    <dimen name="movie_item_height">156dp</dimen>
     <dimen name="movie_item_poster_width">104dp</dimen>
     <dimen name="movie_item_poster_height">156dp</dimen>
     <dimen name="detail_backdrop_height">250dp</dimen>

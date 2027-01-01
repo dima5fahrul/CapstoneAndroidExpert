@@ -33,12 +33,15 @@ android {
     }
 
     buildTypes {
+        debug {
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+        }
         release {
-            // Library modules must not enable minification; the consuming app
-            // module's R8 run handles shrinking. Enabling it here causes the
-            // app's R8 to fail with "Missing class" errors because core classes
-            // are already obfuscated/removed before the app links against them.
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
