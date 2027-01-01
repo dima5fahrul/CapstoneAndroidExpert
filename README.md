@@ -34,7 +34,7 @@ Menjalankan tes unit: `./gradlew testDebugUnitTest`. Build rilis (R8 aktif): `./
 
 | Teknik | Lokasi |
 |--------|--------|
-| **Obfuscation dan shrinking (R8/ProGuard)** | `app/build.gradle.kts` (`isMinifyEnabled = true`, `isShrinkResources = true`), `app/proguard-rules.pro`, `core/consumer-rules.pro` (aturan untuk Retrofit, Gson, Room, Koin, dan SQLCipher) |
+| **Obfuscation dan shrinking (R8/ProGuard)** | `app/build.gradle.kts` dan `core/build.gradle.kts` (`isMinifyEnabled = true` untuk debug dan release, `isShrinkResources = true` di release app), `app/proguard-rules.pro`, `app/proguard-debug-rules.pro` (khusus debug, supaya tes instrumented tetap jalan), `core/proguard-rules.pro` (tahap R8 milik core), `core/consumer-rules.pro` (aturan untuk Retrofit, Gson, Room, Koin, dan SQLCipher) |
 | **Enkripsi database (SQLCipher)** | `core/.../core/di/DatabaseModule.kt` (`SupportOpenHelperFactory(passphrase)` pada Room, library `net.zetetic:sqlcipher-android`, mendukung page size 16 KB) |
 | **Pengelolaan passphrase database** | `core/.../core/utils/SecureKeyManager.kt`: passphrase acak 32 byte untuk SQLCipher, dibungkus (AES/GCM) dengan key AES-256 di AndroidKeyStore, hasilnya disimpan di SharedPreferences privat. Passphrase mentah tidak pernah disimpan |
 | **Certificate pinning** | `core/.../core/di/NetworkModule.kt` (`CertificatePinner`) dan `app/src/main/res/xml/network_security_config.xml`. Pin: sertifikat perantara Amazon RSA 2048 M04 dan root Amazon Root CA 1 untuk `api.themoviedb.org` |
